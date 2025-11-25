@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} | {{ site_header|default:_('Django administration') }}{% endblock %}
+
+{% block branding %}
+    <h1 id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a></h1>
+{% endblock %}
+
+{% block nav-global %}
+    <a href="/api/items/" style="margin-right: 20px; font-weight: bold; color: #fff;">APIブラウザへ</a>
+    {{ block.super }}
+{% endblock %}

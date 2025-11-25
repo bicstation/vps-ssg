@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Tiper - 静的サイト</title>
+</head>
+<body>
+    <h1>Tiper 静的サイト トップページ (SSGで生成)</h1>
+    <p>このページは、ビルド時にLaravel APIから取得したデータで生成されました。</p>
+    
+    <h2>人気順商品（{{ products|length }}件表示）</h2>
+    <ul>
+        {# 取得した商品データ（products）をループして表示 #}
+        {% for product in products %}
+        <li><a href="/products/show/{{ product.api_product_id }}.html">
+            {{ product.title }}
+        </a> - ID: {{ product.api_product_id }}</li>
+        {% endfor %}
+    </ul>
+    
+    <hr>
+    <p>※個別商品ページも生成されています。</p>
+</body>
+</html>

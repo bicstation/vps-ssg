@@ -1,0 +1,12 @@
+# RewriteEngineを有効にする
+RewriteEngine On
+# index.php以外のファイルへの直接アクセスを防ぐ
+# 例: http://yourdomain.com/app/Controllers/SomeController.php のようなアクセスを拒否
+RewriteCond %{REQUEST_URI} ^/app/ [NC]
+RewriteRule ^ - [F,L] # 403 Forbidden を返す
+# 静的ファイルはRewriteRuleの対象外とする
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+SetEnvIf Request_URI ".*" Ngx_Cache_NoCacheMode=off
+SetEnvIf Request_URI ".*" Ngx_Cache_AllCacheMode

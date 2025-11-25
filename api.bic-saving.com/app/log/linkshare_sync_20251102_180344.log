@@ -1,0 +1,214 @@
+\n========================================================================
+✅ [2025-11-02 18:03:44] Linkshare マスター同期処理を開始します (実行ロジック順)
+========================================================================
+
+--- 1. TRUNCATE 処理を実行は責任分担で各処理の前に行います ---
+\n--- 2. FTP サブコマンド (データ取得/マージ) 実行 ---
+-> 2-A: python manage.py import_linkshare_data --force-reload 実行
+-> 2-B: python manage.py merge_ftp_to_product 実行
+--- FTPステージングからProductマスタへのマージ処理を開始します ---
+🔍 ProductFtpStaging からデータをストリーム取得中... (チャンクサイズ: 5000)
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 5000 件投入/更新, Staging 5000 件を削除。
+-> DBコミット: Product 1105 件投入/更新, Staging 1105 件を削除。
+✅ Stagingデータの処理と Product へのマージが完了しました。
+
+--- 最終マージ処理レポート ---
+ProductFtpStaging から処理対象とした総件数: 846,105 件
+Product マスタへの合計投入/更新件数: 846,105 件
+✅ 全てのステージングデータが正常にマージされました。
+
+--- マージ処理を終了します ---
+\n--- 3. API サブコマンド (FTPフォローアップ) 実行 ---
+-> 3-A: python manage.py fetch_linkshare_raw_data 実行
+--- MerchantSourceからAPI対象MIDのリストを取得 ---
+⚠️ MerchantSourceでsource='API'のマーチャントIDが見つかりませんでした。処理を終了します。
+-> 3-B: python manage.py map_api_products 実行
+--- API RawData から Product へのマッピング処理を開始します ---
+🔍 未処理の ApiRawData をストリーム取得中... (チャンクサイズ: 5000)
+✅ RawData の処理と Upsert が完了しました。
+
+--- 最終マッピング処理レポート ---
+処理対象とした ApiRawData 総件数: 0 件
+Product マスタへの合計投入/更新件数: 0 件
+✅ 全ての RawData が正常に処理されました。
+
+--- マッピング処理を終了します ---
+\n--- 4. カテゴリーマッピングサブコマンド実行(カテゴリ構築) ---
+-> 4: python manage.py normalize_categories 実行
+--- 1. カテゴリツリー構築処理を開始 ---
+🔍 既存の PrimaryCategory データをキャッシュ中 (ツリー構造)...
+✅ 既存カテゴリ 0 件をキャッシュしました。
+ProductFtpStagingにデータがないため、終了します。
+\n--- 5. 追加マッピングサブコマンド実行(中間テーブル作成） ---
+-> 5: python manage.py create_additional_mappings 実行
+Unknown command: 'create_additional_mappings'
+Type 'manage.py help' for usage.
+❌ エラー: ステップ 5 失敗

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>作品一覧 - Djangoテスト</title>
+</head>
+<body>
+    <h1>Django 作品一覧ページ</h1>
+    
+    {% if item_list %}
+        <h2>合計 {{ item_list|length }} 件の作品が見つかりました。</h2>
+        
+        <ul>
+        {% for item in item_list %}
+            <li>
+                <strong>{{ item.title }}</strong> (ID: {{ item.product_id }})<br>
+                リリース日: {{ item.release_date }}<br>
+                メーカー: {{ item.brand.name }}
+            </li>
+        {% endfor %}
+        </ul>
+
+        {% else %}
+        <p>作品データが見つかりませんでした。</p>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL 統合データベース (Django API群用 - avflash_db/bic_db)
+  postgres:
+    image: postgres:14-alpine
+    container_name: bicstation_postgres
+    # ホストポート5432にマッピング
+    ports:
+      - "5432:5432"
+    environment:
+      # bic_user/bic_db の認証情報を初期設定に使用
+      POSTGRES_USER: ${DB_USERNAME} 
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bicstation_net
+
+  # 2. MySQL 統合データベース (tiper.live / bicstation 用 - パスワード: 1492nabe)
+  mysql:
+    image: mysql:8.0
+    container_name: bicstation_mysql
+    # ホストポート3306にマッピング
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD} # .envのルートパスワード
+      MYSQL_DATABASE: ${MYSQL_DB_NAME}        # tiper_db
+      MYSQL_USER: ${MYSQL_DB_USER}            # tiper_user
+      MYSQL_PASSWORD: ${DB_PASSWORD}          # 1492nabe (共通パスワード)
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - bicstation_net
+
+  # 3. MySQL WordPress専用データベース (blog.bic-saving.com 用 - パスワード: myS3cret_BIC0m!)
+  mysql_wordpress:
+    image: mysql:8.0
+    container_name: bicstation_mysql_wp
+    # ホストポート3307にマッピング（ポート衝突を避けるため）
+    ports:
+      - "3307:3306" 
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD} 
+      MYSQL_DATABASE: wp_bic_saving           # WordPress DB名
+      MYSQL_USER: wp_bic_saving               # WordPress ユーザー名
+      MYSQL_PASSWORD: myS3cret_BIC0m!         # WordPress 専用パスワード
+    volumes:
+      - mysql_wp_data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - bicstation_net
+
+  # 4. tiper.live API (Laravel / ホスト: mysql)
+  tiper_api:
+    build:
+      context: ./tiper.live
+      dockerfile: Dockerfile
+    container_name: tiper_api
+    volumes:
+      - ./tiper.live:/var/www/html
+    # ★★★ 修正箇所: root ユーザーで実行し、パーミッション問題を回避 ★★★
+    user: root 
+    # tiper.live は MySQL を使うため、depends_on を postgres から mysql に変更
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - bicstation_net
+
+  # 5. api.bic-saving.com API (Django / ホスト: postgres)
+  api_bic_saving_com:
+    build:
+      context: ./api.bic-saving.com
+      dockerfile: Dockerfile
+    container_name: api_bic_saving_com
+    volumes:
+      - ./api.bic-saving.com:/app
+    environment:
+      # HOSTが 'postgres' サービス名を参照
+      DATABASE_URL: "postgres://${DB_USERNAME}:${DB_PASSWORD}@postgres:5432/${DB_NAME}" 
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - bicstation_net
+
+  # 6. blog.bic-saving.com API (Django / ホスト: postgres)
+  blog_bic_saving_com:
+    build:
+      context: ./blog.bic-saving.com
+      dockerfile: Dockerfile
+    container_name: blog_bic_saving_com
+    volumes:
+      - ./blog.bic-saving.com:/app
+    environment:
+      DATABASE_URL: "postgres://${DB_USERNAME}:${DB_PASSWORD}@postgres:5432/${DB_NAME}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - bicstation_net
+
+  # 7. bicstation (自作PHP/MVC / ホスト: mysql)
+  bicstation_php_api:
+    build:
+      context: ./bicstation
+      dockerfile: Dockerfile
+    container_name: bicstation_php_api
+    volumes:
+      - ./bicstation:/var/www/html
+    ports:
+      - "8080:80"
+    # bicstation は MySQL を使うため、depends_on を mysql に変更
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - bicstation_net
+
+  # 8. api.avflash.xyz API (Django / ホスト: postgres)
+  api_avflash_xyz:
+    build:
+      context: ./api.avflash.xyz
+      dockerfile: Dockerfile
+    container_name: api_avflash_xyz
+    volumes:
+      - ./api.avflash.xyz:/app
+    environment:
+      DATABASE_URL: "postgres://${DB_USERNAME}:${DB_PASSWORD}@postgres:5432/${DB_NAME}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - bicstation_net
+
+  # 9. avflash.xyz (Next.js SSG実行環境)
+  avflash_xyz_ssg:
+    build:
+      context: ./avflash.xyz
+      dockerfile: Dockerfile.ssg
+    container_name: avflash_xyz_ssg
+    volumes:
+      - ./avflash.xyz:/app
+      - ./avflash.xyz/out:/app/out
+    depends_on:
+      - tiper_api
+      - api_bic_saving_com
+      - blog_bic_saving_com
+      - bicstation_php_api
+      - api_avflash_xyz
+      - mysql_wordpress # WordPressデータが必要なため依存関係に追加
+    networks:
+      - bicstation_net
+
+  # 10. Nginx (リバースプロキシ - APIテスト用)
+  nginx:
+    image: nginx:stable-alpine
+    container_name: bicstation_nginx
+    ports:
+      - "80:80"
+    volumes:
+      # ★★★ 修正箇所: ホスト側のファイル名を default.conf に変更 ★★★
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/tiper.conf:/etc/nginx/conf.d/tiper.conf:ro # ⭐ tiper.live 専用設定を追加 ⭐
+    depends_on:
+      - tiper_api
+      - api_bic_saving_com
+      - blog_bic_saving_com
+      - bicstation_php_api
+      - api_avflash_xyz
+    networks:
+      - bicstation_net
+
+volumes:
+  postgres_data:
+  mysql_data:
+  mysql_wp_data: # WordPress用ボリューム
+  
+networks:
+  bicstation_net:
+    driver: bridge

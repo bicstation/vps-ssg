@@ -1,0 +1,37 @@
+# 共通で無視すべきファイル/ディレクトリ
+.env
+.DS_Store
+
+# PHP/Laravel 関連
+vendor/
+tiper.live/vendor/
+bicstation/vendor/
+tiper.live/storage/*.key
+tiper.live/public/hot
+tiper.live/public/storage
+tiper.live/storage/
+bicstation/storage/
+# Laravel のログは特に肥大化しやすい
+tiper.live/storage/logs/*.log
+bicstation/storage/logs/*.log
+
+# ⭐ 追加: 巨大化エラーログのディレクトリを確実に除外 ⭐
+# api.bic-saving.com/app/log/ のログを除外
+api.bic-saving.com/app/log/
+# bicstation/app/Storage/logs/ のログを除外
+bicstation/app/Storage/logs/
+
+# JavaScript/Node.js 関連
+node_modules/
+avflash.xyz/node_modules/
+avflash.xyz/.next/
+avflash.xyz/out/ # SSGのビルド結果
+
+# Docker 関連
+*.pid
+*.sock
+volumes/
+# Docker Compose で指定したボリュームマウントのデータディレクトリ
+postgres_data/
+mysql_data/
+mysql_wp_data/

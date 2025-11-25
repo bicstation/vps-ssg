@@ -1,0 +1,31 @@
+\n========================================================================
+✅ [2025-11-23 10:44:00] Linkshare マスター同期処理を開始します (実行ロジック順)
+========================================================================
+--- 1. TRUNCATE 処理を実行は責任分担で各処理の前に行います ---
+--- 2. FTP サブコマンド (データ取得/マージ) 実行 ---
+ -> 2-A: python manage.py import_linkshare_data --force-reload 実行
+🧹 既存のFTPステージングデータとMerchantSourceをクリア中...
+--- FTPステージングデータクリア完了 ---
+-> MerchantSourceキャッシュをロードしました。件数: 89
+⚠️ --force-reload オプションが指定されたため、最終同期日時を無視し全ファイルを処理します。
+--- 1. ファイルリスト取得フェーズを開始 ---
+🔍 FTPサーバー上の対象ファイルリストを取得中...
+-> MerchantSourceから 89 件の最終同期日時を取得しました。
+🌐 ファイルリスト取得用のFTP接続をクローズしました。
+処理対象ファイルがないため、終了します。
+ -> 2-B: python manage.py merge_ftp_to_product 実行
+--- FTPステージングからProductマスタへのマージ処理を開始します ---
+🔍 ProductFtpStaging からデータをストリーム取得中... (チャンクサイズ: 5000)
+✅ Stagingデータの処理と Product へのマージが完了しました。
+
+--- 最終マージ処理レポート ---
+ProductFtpStaging から処理対象とした総件数: 0 件
+Product マスタへの合計投入/更新件数: 0 件
+✅ 全てのステージングデータが正常にマージされました。
+
+--- マージ処理を終了します ---
+--- 2.C: Maker モデルへの正規化と Product への紐付け ---
+ -> 2-C: python manage.py normalize_makers 実行
+Unknown command: 'normalize_makers'. Did you mean normalize_categories?
+Type 'manage.py help' for usage.
+❌ エラー: ステップ 2-C (Maker正規化) 失敗
